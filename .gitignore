@@ -1,0 +1,18 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+
+# Python virtualenvs & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Runtime ephemeral/generated directories
+workspace/
+uploads/
+generated/
+*.log
+.DS_Store

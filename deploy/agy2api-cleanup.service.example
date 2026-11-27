@@ -1,0 +1,6 @@
+[Unit]
+Description=Cleanup old generated images, uploads, and ephemeral API session files for AGY2API
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'find /opt/agy2api/generated -type f -mtime +7 -delete 2>/dev/null || true; find /opt/agy2api/uploads -type f -mtime +1 -delete 2>/dev/null || true; find /root/.gemini/agy2api-ephemeral/conversations -type f -mmin +60 -delete 2>/dev/null || true; find /root/.gemini/agy2api-ephemeral/brain -mindepth 1 -maxdepth 1 -type d -mmin +60 -exec rm -rf {} + 2>/dev/null || true'

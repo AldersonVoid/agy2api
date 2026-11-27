@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily disk cleanup timer for AGY2API
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

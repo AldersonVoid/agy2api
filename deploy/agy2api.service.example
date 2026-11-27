@@ -1,0 +1,17 @@
+[Unit]
+Description=AGY2API — OpenAI & Anthropic Compatible Bridge for Google Antigravity CLI
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/agy2api
+Environment=HOME=/root
+EnvironmentFile=/opt/agy2api/.env
+ExecStart=/opt/agy2api/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8085 --workers 1 --timeout-keep-alive 120
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
